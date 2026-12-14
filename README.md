@@ -21,3 +21,11 @@ The modules of the SHRINCS formalization:
 - `Shrincs.Wire`: Big-endian byte serialization, 22-byte `ADRS` injectivity, `base_2b` nibble injectivity, FIPS-205 `_alt` equivalence, and wire signature size bounds.
 
 See [THEOREMS.md](THEOREMS.md) for the headline completeness, binding, forgery-extraction, and wire-format theorems, and [`Examples/WotsTwExample.lean`](Examples/WotsTwExample.lean) for an executable symbolic trace.
+
+## Infographs
+
+### SHRINCS overview
+
+SHRINCS pairs a compact stateful Flexible XMSS tree for normal Bitcoin spends with a stateless SLH-DSA hypertree and FORS fallback in case wallet state is lost or exhausted. Both Merkle roots sit alongside a shared public salt under a single 48-byte public key, with each path built from Winternitz (WOTS) and Lamport-style hash-based primitives.
+
+[![SHRINCS overview](assets/00_shrincs_overview.png)](assets/00_shrincs_overview.png)
