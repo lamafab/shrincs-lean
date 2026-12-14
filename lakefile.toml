@@ -11,3 +11,7 @@ rev = "v4.30.0-rc1"
 
 [[lean_lib]]
 name = "Shrincs"
+
+[[lean_lib]]
+name = "Examples"
+globs = ["Examples.+"]
