@@ -8,19 +8,14 @@ All theorems in the library are formally proved in Lean 4/Mathlib with zero `sor
 
 ## Theorems
 
-The modules of the SHRINCS formalization:
+- `Shrincs.Params`, `Shrincs.Address`, `Shrincs.Types`: Concrete SHRINCS parameters, 12 typed `ADRS` domains, abstract hash primitives, and shared hash chains.
+- `Shrincs.WotsTw`, `Shrincs.WotsC`: Stateless checksummed WOTS-TW (`32 + 3` chains) and stateful constant-sum grinding WOTS+C (`32` chains summing to `240`), with completeness and forgery extraction.
+- `Shrincs.Xmss`, `Shrincs.Fxmss`: Height-9 balanced XMSS trees and stateful Flexible XMSS (`BXMSS` & `UXMSS`, root height `255`) with a shape-agnostic verifier and Merkle binding proofs.
+- `Shrincs.Fors`, `Shrincs.Hypertree`, `Shrincs.SlhDsa`: `10 × 13` FORS, 5-layer XMSS hypertree (`2^45` leaves), and standalone SLH-DSA with preimage and convergence extraction.
+- `Shrincs.Scheme`: Composite SHRINCS combining stateful FXMSS and stateless SLH-DSA with cross-binding roots and end-to-end completeness.
+- `Shrincs.Wire`: Big-endian encoding, 22-byte `ADRS` and `base_2b` injectivity, FIPS-205 `_alt` equivalence, and signature size bounds.
 
-- `Shrincs.Params`, `Shrincs.Address`, `Shrincs.Types`: Official concrete SHRINCS parameters (`n = 16`, `w = 16`, `32 + 3`, `240`, `5 × 9`, `10 × 13`, `255`), 12 typed `ADRS` domains, abstract hash primitives, and shared one-way hash chains.
-- `Shrincs.WotsTw`: Stateless checksummed Winternitz OTS (`32 + 3` chains) with completeness, incomparability, and forgery extraction.
-- `Shrincs.WotsC`: Stateful constant-sum grinding Winternitz OTS+C (`32` chains summing to `240`) with grinding soundness/minimality, constant-work verification, and forgery extraction.
-- `Shrincs.Xmss`: Shared Merkle climbing and stateless height-9 balanced XMSS trees over WOTS-TW.
-- `Shrincs.Fxmss`: Stateful Flexible XMSS (`BXMSS` & `UXMSS`) anchored at root height `255` with a shape-agnostic verifier and uniform completeness/binding proofs.
-- `Shrincs.Fors`: Forest of Random Subsets (`10` trees of height `13` with forest-wide indexing), completeness, and secret-preimage extraction.
-- `Shrincs.Hypertree`, `Shrincs.SlhDsa`: 5-layer XMSS hypertree (`2^45` bottom leaves), multi-layer convergence extraction, and standalone custom-parameter SLH-DSA.
-- `Shrincs.Scheme`: Composite SHRINCS combining stateful FXMSS and stateless SLH-DSA with cross-binding roots and unified end-to-end completeness.
-- `Shrincs.Wire`: Big-endian byte serialization, 22-byte `ADRS` injectivity, `base_2b` nibble injectivity, FIPS-205 `_alt` equivalence, and wire signature size bounds.
-
-See [THEOREMS.md](THEOREMS.md) for the headline completeness, binding, forgery-extraction, and wire-format theorems, and [`Examples/WotsTwExample.lean`](Examples/WotsTwExample.lean) for an executable symbolic trace.
+See [THEOREMS.md](THEOREMS.md) for the headline theorems and [`Examples/WotsTwExample.lean`](Examples/WotsTwExample.lean) for an executable symbolic trace.
 
 ## Infographs
 
