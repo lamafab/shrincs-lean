@@ -15,7 +15,8 @@ import Shrincs.Wire
 # SHRINCS in Lean 4
 
 A modular, component-by-component formalization of the **SHRINCS** (_Shrunken SPHINCS_)
-post-quantum hash-based signature scheme specified in `shrincs-bip/SHRINCS.md`.
+post-quantum hash-based signature scheme specified in `SHRINCS.md`
+(<https://github.com/SHRINCS/shrincs-bip>).
 
 ## Architecture & Module Guide
 

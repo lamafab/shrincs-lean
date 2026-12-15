@@ -1,8 +1,8 @@
 # SHRINCS Scheme
 
-A study of **SHRINCS** (_Shrunken SPHINCS_), a proposed post-quantum hash-based signature scheme for Bitcoin relying solely on SHA-256. The repository contains a Lean 4/Mathlib formalization of the scheme's algebraic components and wire formats, reference specifications, and visual notes.
+A study of **SHRINCS** (_Shrunken SPHINCS_), a proposed post-quantum hash-based signature scheme for Bitcoin relying solely on SHA-256. The repository contains a Lean 4/Mathlib formalization of the scheme's algebraic components and wire formats, along with visual notes.
 
-This study is based on the [SHRINCS draft specification](shrincs-bip/SHRINCS.md) and its [Python reference implementation](shrincs-bip/impl/shrincs.py) in `shrincs-bip/`, alongside the companion security analysis documents in `shrincs-security-analysis/`.
+This study is based on the [SHRINCS draft specification](https://github.com/SHRINCS/shrincs-bip/blob/ab78e53e09736576adc53a76a0e6aa0efbc8b6b7/SHRINCS.md) and its [Python reference implementation](https://github.com/SHRINCS/shrincs-bip/blob/ab78e53e09736576adc53a76a0e6aa0efbc8b6b7/impl/shrincs.py) in [`SHRINCS/shrincs-bip`](https://github.com/SHRINCS/shrincs-bip) (commit `ab78e53`), alongside the companion security analysis documents in [`SHRINCS/Security-Analysis`](https://github.com/SHRINCS/Security-Analysis/tree/ef5230361221be1e97eb795f908719cf6c61ea98) (commit `ef52303`).
 
 All theorems in the library are formally proved in Lean 4/Mathlib with zero `sorry`s and zero custom axioms, using only Lean's standard axioms. Rather than assuming idealized hash injectivity, soundness properties are stated as axiom-free contrapositive extraction theorems producing explicit collision witnesses or strict hash-chain preimages.
 

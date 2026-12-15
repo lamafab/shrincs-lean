@@ -1,1 +1,5 @@
 .lake/
+
+# Optional local clones; see AGENTS.md
+shrincs-bip/
+shrincs-security-analysis/

@@ -4,9 +4,10 @@
 
 This repository is a Lean 4 formalization of the **SHRINCS** (_Shrunken SPHINCS_) post-quantum hash-based signature scheme, structured into its constituent cryptographic components for study and formal verification.
 
-### Reference Submodules (Read-Only)
-- `shrincs-bip/` — Canonical specification (`shrincs-bip/SHRINCS.md`) and reference Python implementation (`shrincs-bip/impl/shrincs.py`). Treat this as the source of truth for algorithms, parameters, and wire formats; do not modify files inside it unless explicitly asked.
-- `shrincs-security-analysis/` — Companion security analysis documents (`SHRINCS-Security-Analysis.pdf`, `ITSR-Classical.pdf`, `Undetectability.pdf`). Probabilistic game-based security reductions are intentionally separate from the current algebraic formalization unless explicitly requested.
+### External Reference Repositories (Optional Local Clones, Read-Only)
+The upstream SHRINCS reference repositories are **not** tracked in git (ignored via `.gitignore`), but may be cloned locally at the workspace root for offline reference:
+- `shrincs-bip/` ([`SHRINCS/shrincs-bip`](https://github.com/SHRINCS/shrincs-bip), formalized against `ab78e53`) — Canonical specification (`SHRINCS.md`) and reference Python implementation (`impl/shrincs.py`). Treat this as the source of truth for algorithms, parameters, and wire formats; if present locally, do not modify files inside it unless explicitly asked.
+- `shrincs-security-analysis/` ([`SHRINCS/Security-Analysis`](https://github.com/SHRINCS/Security-Analysis), commit `ef52303`) — Companion security analysis documents (`SHRINCS-Security-Analysis.pdf`, `ITSR-Classical.pdf`, `Undetectability.pdf`). Probabilistic game-based security reductions are intentionally separate from the current algebraic formalization unless explicitly requested.
 
 ## Toolchain & Verification Commands
 
@@ -65,4 +66,4 @@ Shrincs/Wire.lean       — Big-endian byte serialization, 22-byte `ADRS` packin
 4. **Lean 4.30 style & cleanliness**:
    - Keep builds warning-free (no unused variables, unused simp args, or unused section variables; place `omit [...] in` before docstrings when needed).
    - Use `push Not` instead of deprecated `push_neg`.
-   - Always cross-check any new definition or constant against `shrincs-bip/SHRINCS.md` and `shrincs-bip/impl/shrincs.py`.
+   - Always cross-check any new definition or constant against `SHRINCS.md` and `impl/shrincs.py` from `SHRINCS/shrincs-bip` (via the local `shrincs-bip/` clone if present).
