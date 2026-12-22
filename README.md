@@ -24,3 +24,10 @@ See [THEOREMS.md](THEOREMS.md) for the headline theorems and [`Examples/WotsTwEx
 SHRINCS pairs a compact stateful Flexible XMSS tree for normal Bitcoin spends with a stateless SLH-DSA hypertree and FORS fallback in case wallet state is lost or exhausted. Both Merkle roots sit alongside a shared public salt under a single 48-byte public key, with each path built from Winternitz (WOTS) and Lamport-style hash-based primitives.
 
 [![SHRINCS overview](assets/00_shrincs_overview.png)](assets/00_shrincs_overview.png)
+
+### Winternitz signatures
+
+Winternitz one-time signatures (WOTS) hash secret keys along one-way chains, revealing intermediate steps for each 4-bit message nibble so the verifier can finish the remaining steps to recover the public key. To prevent forward-walk forgeries, SHRINCS uses checksummed **WOTS-TW** (`32 + 3` chains, 560 B) in the stateless hypertree and constant-sum grinding **WOTS+C** (`32` chains summing to `240`, 514 B) in stateful FXMSS—while strict one-time use remains essential because reusing a key lets an attacker mix-and-match earlier chain nodes.
+
+[![Winternitz signatures](assets/01_winternitz_signatures.png)](assets/01_winternitz_signatures.png)
+
