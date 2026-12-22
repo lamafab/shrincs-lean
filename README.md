@@ -19,6 +19,8 @@ See [THEOREMS.md](THEOREMS.md) for the headline theorems and [`Examples/WotsTwEx
 
 ## Infographs
 
+> **Work in progress.** Charts on FXMSS (balanced and unbalanced stateful trees), the stateless hypertree, and FORS are still to come.
+
 ### SHRINCS overview
 
 SHRINCS pairs a compact stateful Flexible XMSS tree for normal Bitcoin spends with a stateless SLH-DSA hypertree and FORS fallback in case wallet state is lost or exhausted. Both Merkle roots sit alongside a shared public salt under a single 48-byte public key, with each path built from Winternitz (WOTS) and Lamport-style hash-based primitives.
